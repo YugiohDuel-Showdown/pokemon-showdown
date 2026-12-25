@@ -824,7 +824,7 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		shortDesc: "User cannot move next turn.",
 	},
 	// Version 5.0
-	urgenttuning: {
+	urgenttune: {
 		name: 'Urgent Tune',
 		desc: "Switch out to perform a Synchro Summon. If the switched in card is a Synchro monster, its speed is raised.",
 		shortDesc: "Switch out to perform a Synchro Summon. Synchro monster gets +1.5 Spe.",
@@ -843,6 +843,11 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		name: 'Ring of Defense',
 		desc: 'Ring of Defense prevents all indirect damage to monsters on your side of the field for the next 5 turns.',
 		shortDesc: 'Prevents all indirect damage to your side of the field for 5 turns.',
+	},
+	thornofmalice: {
+		name: "Thorn of Malice",
+		desc: "Raise Atk by 1 stage & add a counter. If contact is made with foe, remove 1 counter then lower the foe's Atk & Def.",
+		shortDesc: "Raise Atk by 1. Contact: lose 1 counter, lower foe's Atk & Def.",
 	},
 	// End of custom moves
 	"10000000voltthunderbolt": {

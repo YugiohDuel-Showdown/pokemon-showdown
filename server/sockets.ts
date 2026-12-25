@@ -347,7 +347,7 @@ export class ServerStream extends Streams.ObjectReadWriteStream<string> {
 				// from a ReadStream 'close' event after the response is already committed.
 				// Guard against this to prevent ERR_HTTP_HEADERS_SENT crashes.
 				const _writeHead = res.writeHead.bind(res);
-				(res as any).writeHead = function(statusCode: number, ...args: any[]) {
+				(res as any).writeHead = function (statusCode: number, ...args: any[]) {
 					if (res.headersSent) return res;
 					return _writeHead(statusCode, ...args);
 				};

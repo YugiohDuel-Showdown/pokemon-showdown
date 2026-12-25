@@ -11,6 +11,7 @@
 'use strict';
 
 const legacyAssert = require('assert');
+const { toID } = require('../dist/sim/dex');
 const assert = legacyAssert.strict;
 const AssertionError = assert.AssertionError;
 

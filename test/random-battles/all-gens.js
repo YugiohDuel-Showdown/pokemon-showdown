@@ -6,6 +6,7 @@
 
 const assert = require('../assert');
 const common = require('../common');
+const { Teams } = require('../../dist/sim');
 const { testTeam, validateLearnset } = require('./tools');
 describe("New set format (slow)", () => {
 	// formatInfo lists filenames and roles for each format

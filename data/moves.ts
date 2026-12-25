@@ -3663,7 +3663,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 					this.add('-activate', pokemon, 'move: Urgent Tune');
 					this.boost({ spe: 1 }, pokemon, pokemon, null);
 				}
-			}
+			},
 		},
 		selfSwitch: true,
 		secondary: null,
@@ -3691,7 +3691,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			onBasePower(basePower, attacker, defender, move) {
 				if (move.flags?.sound) {
 					this.debug('tuning boost');
-					return this.chainModify(2);
+					return this.chainModify(1.5);
 				}
 			},
 			onMoveAborted(pokemon, target, move) {
@@ -3706,7 +3706,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			},
 			onEnd(pokemon) {
 				this.add('-end', pokemon, 'Tuning', '[silent]');
-			}
+			},
 		},
 		boosts: {
 			spe: 1,
@@ -3723,7 +3723,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		name: "Lightning Vortex",
 		pp: 10,
 		priority: 0,
-		flags: {protect: 1 },
+		flags: { protect: 1 },
 		secondary: {
 			chance: 20,
 			status: 'par',
@@ -3746,14 +3746,54 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			duration: 5,
 			onDamage(damage, target, source, effect) {
 				if (effect.effectType !== 'Move') {
-					this.add('-activate', source, 'move: Ring of Defense');
+					this.add('-activate', target, 'move: Ring of Defense');
 					return false;
 				}
-			}
+			},
 		},
 		secondary: null,
 		target: "self",
 		type: "Normal",
+	},
+	thornofmalice: {
+		num: -5005,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: 'Thorn of Malice',
+		pp: 15,
+		priority: 0,
+		volatileStatus: 'thornofmalice',
+		condition: {
+			onStart(pokemon) {
+				this.effectState.thorns = 1;
+				this.add('-start', pokemon, `thornofmalicex${this.effectState.thorns}`, '[silent]');
+			},
+			onRestart(pokemon) {
+				if (!this.effectState.thorns) {
+					this.effectState.thorns = 1;
+					this.add('-start', pokemon, `thornofmalicex${this.effectState.thorns}`, '[silent]');
+				} else if (this.effectState.thorns < 3) {
+					this.effectState.thorns++;
+					this.add('-start', pokemon, `thornofmalicex${this.effectState.thorns}`, '[silent]');
+				}
+			},
+			onSourceHit(target, source, move) {
+				if (this.effectState.thorns && this.effectState.thorns > 0) {
+					if (move.flags?.contact) {
+						this.effectState.thorns--;
+						this.add('-start', source, `thornofmalicex${this.effectState.thorns}`, '[silent]');
+						this.boost({ atk: -1, def: -1 }, target, source);
+					}
+				}
+			},
+		},
+		boosts: {
+			atk: 1,
+		},
+		flags: { snatch: 1 },
+		target: "self",
+		type: "Grass",
 	},
 	// End of custom moves
 	"10000000voltthunderbolt": {

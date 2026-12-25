@@ -2088,7 +2088,6 @@
           "Dragon Claw",
           "Blaze Kick",
           "Earthquake",
-          "Dire Claw",
           "Aqua Tail",
           "Dual Wingbeat",
           "Ice Fang",
@@ -7995,7 +7994,7 @@
           "Trick Room"
         ],
         "abilities": [
-          "Static",
+          "Volt Absorb",
           "Aerilate"
         ],
         "teraTypes": [
@@ -8013,7 +8012,7 @@
         ],
         "abilities": [
           "Aerilate",
-          "Static"
+          "Volt Absorb"
         ],
         "teraTypes": [
           "Electric"
@@ -9076,7 +9075,7 @@
         ],
         "abilities": [
           "Steam Engine",
-          "Water Bubble"
+          "Water Absorb"
         ],
         "teraTypes": [
           "Fire"
@@ -9092,7 +9091,7 @@
           "Ice Beam"
         ],
         "abilities": [
-          "Water Bubble",
+          "Water Absorb",
           "Steam Engine"
         ],
         "teraTypes": [
@@ -9519,7 +9518,6 @@
           "Discharge",
           "Energy Ball",
           "Earth Power",
-          "Flash Cannon",
           "Volt Switch"
         ],
         "abilities": [
@@ -9544,7 +9542,7 @@
         ],
         "abilities": [
           "Cute Charm",
-          "Hydration"
+          "Sniper"
         ],
         "teraTypes": [
           "Water"
@@ -10512,7 +10510,7 @@
         "movepool": [
           "Glare",
           "Venom Vapor",
-          "Order to Smash",
+          "Knock Off",
           "Shadow Ball",
           "Protect"
         ],
@@ -10530,7 +10528,7 @@
           "Toxic",
           "Venom Swamp",
           "Venoshock",
-          "Order to Smash"
+          "Knock Off"
         ],
         "abilities": [
           "Merciless"

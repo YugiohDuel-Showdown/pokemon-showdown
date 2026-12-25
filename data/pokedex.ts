@@ -353,6 +353,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 20,
 		evoCondition: "Must have Junk Synchron in party",
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	woodremains: {
 		num: 28,
@@ -466,6 +467,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Speed Warrior",
 		evoLevel: 22,
 		eggGroups: ["Monster", "Human-Like"],
+		tags: ["Synchro"],
 	},
 	flamem: {
 		num: 37,
@@ -1449,6 +1451,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Blackwing Gale",
 		evoLevel: 35,
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	cockroachknight: {
 		num: 120,
@@ -1837,6 +1840,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Infernity Archfiend",
 		evoLevel: 36,
 		eggGroups: ["Monster", "Human-Like"],
+		tags: ["Synchro"],
 	},
 	archerygirl: {
 		num: 152,
@@ -2084,6 +2088,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		weightkg: 60,
 		evos: ["Junk Warrior"],
 		eggGroups: ["Monster", "Field"],
+		tags: ["Synchro"],
 	},
 	junkwarrior: {
 		num: 173,
@@ -2098,6 +2103,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 24,
 		evos: ["Junk Destroyer"],
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	junkdestroyer: {
 		num: 174,
@@ -2111,6 +2117,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Junk Warrior",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	junkarcher: {
 		num: 175,
@@ -2122,6 +2129,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 89.99,
 		eggGroups: ["Monster", "Human-Like"],
+		tags: ["Synchro"],
 	},
 	nitrosynchron: {
 		num: 176,
@@ -2133,6 +2141,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		weightkg: 24.99,
 		evos: ["Nitro Warrior"],
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	nitrowarrior: {
 		num: 177,
@@ -2145,6 +2154,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Nitro Synchron",
 		evoLevel: 30,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	turbosynchron: {
 		num: 178,
@@ -2157,6 +2167,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		weightkg: 15.01,
 		evos: ["Turbo Warrior"],
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	turbowarrior: {
 		num: 179,
@@ -2170,6 +2181,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Turbo Synchron",
 		evoLevel: 30,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	roadsynchron: {
 		num: 180,
@@ -2182,6 +2194,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		weightkg: 47.49,
 		evos: ["Road Warrior"],
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	roadwarrior: {
 		num: 181,
@@ -2195,6 +2208,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Road Synchron",
 		evoLevel: 34,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	quickdrawsynchron: {
 		num: 182,
@@ -2206,6 +2220,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 45,
 		eggGroups: ["Monster", "Human-Like"],
+		tags: ["Synchro"],
 	},
 	leveleater: {
 		num: 183,
@@ -2598,6 +2613,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Solitaire Magician",
 		evoLevel: 36,
 		eggGroups: ["Undiscovered"],
+		tags: ["Synchro"],
 	},
 	musicking: {
 		num: 216,
@@ -4691,6 +4707,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 60.01,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	mammothgrave: {
 		num: 389,
@@ -5581,6 +5598,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 29.98,
 		eggGroups: ["Monster", "Amorphous"],
+		tags: ["Synchro"],
 	},
 	undergroundarachnid: {
 		num: 463,
@@ -5592,6 +5610,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 60.01,
 		eggGroups: ["Monster", "Bug"],
+		tags: ["Synchro"],
 	},
 	frozenfitzgerald: {
 		num: 464,
@@ -5602,6 +5621,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 40.01,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	zemantheapeking: {
 		num: 465,
@@ -5613,6 +5633,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 60.01,
 		eggGroups: ["Monster", "Human-Like"],
+		tags: ["Synchro"],
 	},
 	darkflattop: {
 		num: 466,
@@ -5623,6 +5644,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 499.99,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	hundredeyesdragon: {
 		num: 467,
@@ -5633,6 +5655,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 136.98,
 		eggGroups: ["Monster", "Dragon"],
+		tags: ["Synchro"],
 	},
 	supay: {
 		num: 468,
@@ -5656,6 +5679,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Supay",
 		evoItem: "Moon Stone",
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	sundragoninti: {
 		num: 470,
@@ -5668,6 +5692,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Supay",
 		evoItem: "Sun Stone",
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	ccapacapu: {
 		num: 471,
@@ -5771,6 +5796,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evos: ["Shooting Star Dragon"],
 
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	shootingstardragon: {
 		num: 480,
@@ -5784,6 +5810,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Stardust Dragon",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	redrisingdragon: {
 		num: 481,
@@ -5796,6 +5823,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		weightkg: 80.01,
 		evos: ["Red Dragon Archfiend"],
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	reddragonarchfiend: {
 		num: 482,
@@ -5810,6 +5838,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 20,
 		evos: ["Red Nova Dragon"],
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	rednovadragon: {
 		num: 483,
@@ -5823,6 +5852,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Red Dragon Archfiend",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	redrosedragon: {
 		num: 484,
@@ -5847,6 +5877,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 20,
 		evos: ["Ruddy Rose Dragon"],
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	ruddyrosedragon: {
 		num: 486,
@@ -5859,6 +5890,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Black Rose Dragon",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	blackwingghibli: {
 		num: 487,
@@ -5883,6 +5915,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 20,
 		evos: ["Blackwing Assault Dragon"],
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	blackwingassaultdragon: {
 		num: 489,
@@ -5895,6 +5928,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Blackwing Dragon",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Flying"],
+		tags: ["Synchro"],
 	},
 	fairydragon: {
 		num: 490,
@@ -5921,6 +5955,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 20,
 		evos: ["Ancient Pixie Dragon"],
 		eggGroups: ["Monster", "Fairy"],
+		tags: ["Synchro"],
 	},
 	ancientpixiedragon: {
 		num: 492,
@@ -5934,6 +5969,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Ancient Fairy Dragon",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Fairy"],
+		tags: ["Synchro"],
 	},
 	revolutionsynchron: {
 		num: 493,
@@ -5946,6 +5982,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		weightkg: 40.01,
 		evos: ["Power Tool Dragon"],
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	powertooldragon: {
 		num: 494,
@@ -5960,6 +5997,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 20,
 		evos: ["Life Stream Dragon"],
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	lifestreamdragon: {
 		num: 495,
@@ -5973,6 +6011,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		prevo: "Power Tool Dragon",
 		evoLevel: 40,
 		eggGroups: ["Monster", "Mineral"],
+		tags: ["Synchro"],
 	},
 	majesticdragon: {
 		num: 496,
@@ -5999,6 +6038,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 52,
 		evoCondition: "Must have Stardust Dragon or Shooting Star Dragon in party",
 		eggGroups: ["Monster", "Dragon"],
+		tags: ["Synchro"],
 	},
 	majesticreddragon: {
 		num: 498,
@@ -6013,6 +6053,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		evoLevel: 52,
 		evoCondition: "Must have Red Dragon Archfiend or Red Nova Dragon in party",
 		eggGroups: ["Monster", "Dragon"],
+		tags: ["Synchro"],
 	},
 	shootingquasardragon: {
 		num: 499,
@@ -6024,6 +6065,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 489.97,
 		eggGroups: ["Undiscovered"],
+		tags: ["Synchro"],
 	},
 	crimsondragon: {
 		num: 500,
@@ -6035,6 +6077,7 @@ export const Pokedex: import("../sim/dex-species").SpeciesDataTable = {
 		heightm: 0,
 		weightkg: 206.48,
 		eggGroups: ["Undiscovered"],
+		tags: ["Synchro"],
 	},
 	nibiru: {
 		num: 501,
