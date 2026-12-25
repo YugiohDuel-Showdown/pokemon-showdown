@@ -22,7 +22,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	whitelightning: {
 		num: -1002,
 		accuracy: 95,
-		basePower: 90,
+		basePower: 100,
 		category: "Special",
 		name: "White Lightning",
 		pp: 15,
@@ -468,7 +468,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	scrapfist: {
 		num: -1028,
 		accuracy: 100,
-		basePower: 85,
+		basePower: 80,
 		category: "Physical",
 		name: "Scrap Fist",
 		pp: 5,
@@ -512,12 +512,13 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	neutronblast: {
 		num: -1031,
 		accuracy: 100,
-		basePower: 120,
+		basePower: 130,
 		category: "Special",
 		name: "Neutron Blast",
-		pp: 5,
+		pp: 10,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
+		recoil: [33, 100],
 		secondary: {
 			chance: 10,
 			status: "par",
@@ -656,7 +657,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
 		secondary: {
-			chance: 10,
+			chance: 30,
 			status: 'par',
 		},
 		target: 'normal',
@@ -1331,7 +1332,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			if (source.volatiles['substitute']) return this.chainModify(2);
 		},
 		target: "normal",
-		type: "Normal",
+		type: "Fighting",
 	},
 	goatheal: {
 		num: -1073,
@@ -1488,6 +1489,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		sideCondition: 'descroaking',
 		condition: {
 			duration: 5,
+			durationCallback(target, source, effect) {
+				if (source?.hasItem('lightclay')) {
+					return 8;
+				}
+				return 5;
+			},
 			onModifyAtk(atk, attacker, defender, move) {
 				const pokemon = this.dex.species.get(attacker.name);
 				if (pokemon.tags.includes('Frog')) {
@@ -1626,6 +1633,16 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, mirror: 1 },
+		onTry(source) {
+			if (source.species.baseSpecies === 'Neos') {
+				return;
+			}
+
+			this.attrLastMove('[still]');
+			this.add('-fail', source, 'move: Wrath of Neos');
+			this.hint('Only a Monster whose form is Neos can use this move.');
+			return null;
+		},
 		onModifyMove(move, pokemon) {
 			if (pokemon.getStat('spa', false, true) > pokemon.getStat('atk', false, true)) move.category = 'Special';
 		},
@@ -2220,6 +2237,12 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		sideCondition: 'froggyforcefield',
 		condition: {
 			duration: 5,
+			durationCallback(target, source, effect) {
+				if (source?.hasItem('lightclay')) {
+					return 8;
+				}
+				return 5;
+			},
 			onModifyDef(def, pokemon) {
 				if (pokemon.species.tags.includes('Frog')) {
 					return this.chainModify(1.3);
@@ -3622,6 +3645,116 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		target: "normal",
 		type: "Normal",
 	},
+	// Version 5.0
+	urgenttune: {
+		num: -5001,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Urgent Tune",
+		pp: 20,
+		priority: 0,
+		flags: { snatch: 1 },
+		sideCondition: "urgenttune",
+		condition: {
+			duration: 1,
+			onSwitchIn(pokemon) {
+				if (pokemon.species.tags?.includes('Synchro')) {
+					this.add('-activate', pokemon, 'move: Urgent Tune');
+					this.boost({ spe: 1 }, pokemon, pokemon, null);
+				}
+			}
+		},
+		selfSwitch: true,
+		secondary: null,
+		target: "allySide",
+		type: "Normal",
+	},
+	tuning: {
+		num: -5002,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Tuning",
+		pp: 15,
+		priority: 0,
+		flags: { snatch: 1, sound: 1 },
+		volatileStatus: 'tuning',
+		condition: {
+			onStart(pokemon, source, effect) {
+				this.add('-start', pokemon, 'Tuning');
+			},
+			onRestart(pokemon, source, effect) {
+				this.add('-start', pokemon, 'Tuning');
+			},
+			onBasePowerPriority: 9,
+			onBasePower(basePower, attacker, defender, move) {
+				if (move.flags?.sound) {
+					this.debug('tuning boost');
+					return this.chainModify(2);
+				}
+			},
+			onMoveAborted(pokemon, target, move) {
+				if (move.flags.sound && move.id !== 'tuning') {
+					pokemon.removeVolatile('tuning');
+				}
+			},
+			onAfterMove(pokemon, target, move) {
+				if (move.flags.sound && move.id !== 'tuning') {
+					pokemon.removeVolatile('tuning');
+				}
+			},
+			onEnd(pokemon) {
+				this.add('-end', pokemon, 'Tuning', '[silent]');
+			}
+		},
+		boosts: {
+			spe: 1,
+			accuracy: 1,
+		},
+		target: "self",
+		type: "Normal",
+	},
+	lightningvortex: {
+		num: -5003,
+		accuracy: 100,
+		basePower: 100,
+		category: "Special",
+		name: "Lightning Vortex",
+		pp: 10,
+		priority: 0,
+		flags: {protect: 1 },
+		secondary: {
+			chance: 20,
+			status: 'par',
+		},
+		recoil: [1, 4],
+		target: "allAdjacentFoes",
+		type: "Electric",
+	},
+	ringofdefense: {
+		num: -5004,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Ring of Defense",
+		pp: 10,
+		priority: 0,
+		flags: { snatch: 1 },
+		sideCondition: 'ringofdefense',
+		condition: {
+			duration: 5,
+			onDamage(damage, target, source, effect) {
+				if (effect.effectType !== 'Move') {
+					this.add('-activate', source, 'move: Ring of Defense');
+					return false;
+				}
+			}
+		},
+		secondary: null,
+		target: "self",
+		type: "Normal",
+	},
 	// End of custom moves
 	"10000000voltthunderbolt": {
 		num: 719,
@@ -4013,7 +4146,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	anchorshot: {
 		num: 677,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 90,
 		category: "Physical",
 
 		name: "Anchor Shot",
@@ -4058,7 +4191,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	appleacid: {
 		num: 787,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 90,
 		category: "Special",
 		name: "Apple Acid",
 		pp: 10,
@@ -4643,7 +4776,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Baneful Bunker",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: { noassist: 1, failcopycat: 1 },
 		stallingMove: true,
@@ -4782,7 +4915,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	beakblast: {
 		num: 690,
 		accuracy: 100,
-		basePower: 100,
+		basePower: 120,
 		category: "Physical",
 		name: "Beak Blast",
 		pp: 15,
@@ -5200,7 +5333,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	bloodmoon: {
 		num: 901,
 		accuracy: 100,
-		basePower: 140,
+		basePower: 130,
 		category: "Special",
 		name: "Blood Moon",
 		pp: 5,
@@ -5277,7 +5410,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	boltbeak: {
 		num: 754,
 		accuracy: 100,
-		basePower: 85,
+		basePower: 80,
 		basePowerCallback(pokemon, target, move) {
 			if (target.newlySwitched || this.queue.willMove(target)) {
 				this.debug('Bolt Beak damage boost');
@@ -5351,7 +5484,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	bonerush: {
 		num: 198,
 		accuracy: 90,
-		basePower: 25,
+		basePower: 30,
 		category: "Physical",
 		name: "Bone Rush",
 		pp: 10,
@@ -5717,7 +5850,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Burning Bulwark",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: { metronome: 1, noassist: 1, failcopycat: 1 },
 		stallingMove: true,
@@ -6846,7 +6979,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	crabhammer: {
 		num: 152,
-		accuracy: 90,
+		accuracy: 95,
 		basePower: 100,
 		category: "Physical",
 		name: "Crabhammer",
@@ -6866,7 +6999,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		category: "Status",
 
 		name: "Crafty Shield",
-		pp: 10,
+		pp: 5,
 		priority: 3,
 		flags: {},
 		sideCondition: 'craftyshield',
@@ -7475,7 +7608,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
-			chance: 50,
+			chance: 30,
 			onHit(target, source) {
 				const result = this.random(3);
 				if (result === 0) {
@@ -7912,7 +8045,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	dragonhammer: {
 		num: 692,
 		accuracy: 100,
-		basePower: 90,
+		basePower: 100,
 		category: "Physical",
 		name: "Dragon Hammer",
 		pp: 15,
@@ -9167,7 +9300,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	firelash: {
 		num: 680,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 90,
 		category: "Physical",
 		name: "Fire Lash",
 		pp: 15,
@@ -9282,7 +9415,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	firstimpression: {
 		num: 660,
 		accuracy: 100,
-		basePower: 90,
+		basePower: 100,
 		category: "Physical",
 		name: "First Impression",
 		pp: 10,
@@ -9302,7 +9435,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	fishiousrend: {
 		num: 755,
 		accuracy: 100,
-		basePower: 85,
+		basePower: 80,
 		basePowerCallback(pokemon, target, move) {
 			if (target.newlySwitched || this.queue.willMove(target)) {
 				this.debug('Fishious Rend damage boost');
@@ -10088,7 +10221,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	frostbreath: {
 		num: 524,
-		accuracy: 90,
+		accuracy: 100,
 		basePower: 60,
 		category: "Special",
 		name: "Frost Breath",
@@ -10301,8 +10434,8 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	geargrind: {
 		num: 544,
-		accuracy: 85,
-		basePower: 50,
+		accuracy: 90,
+		basePower: 60,
 		category: "Physical",
 
 		name: "Gear Grind",
@@ -11626,7 +11759,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	gravapple: {
 		num: 788,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 90,
 		category: "Physical",
 		name: "Grav Apple",
 		pp: 10,
@@ -11772,7 +11905,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		},
 		secondary: null,
 		target: "self",
-		type: "Normal",
+		type: "Grass",
 		zMove: { boost: { spa: 1 } },
 		contestType: "Beautiful",
 	},
@@ -13081,7 +13214,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	hyperdrill: {
 		num: 887,
 		accuracy: 100,
-		basePower: 100,
+		basePower: 120,
 		category: "Physical",
 		name: "Hyper Drill",
 		pp: 5,
@@ -13701,7 +13834,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { contact: 1, protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
-			chance: 30,
+			chance: 20,
 			volatileStatus: 'flinch',
 		},
 		target: "normal",
@@ -13889,7 +14022,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		category: "Status",
 
 		name: "King's Shield",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: { noassist: 1, failcopycat: 1, failinstruct: 1 },
 		stallingMove: true,
@@ -13958,11 +14091,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			}
 		},
 		onAfterHit(target, source) {
-			if (source.hp) {
-				const item = target.takeItem();
-				if (item) {
-					this.add('-enditem', target, item.name, '[from] move: Knock Off', `[of] ${source}`);
-				}
+			const item = target.takeItem();
+			if (item) {
+				this.add('-enditem', target, item.name, '[from] move: Knock Off', `[of] ${source}`);
 			}
 		},
 		secondary: null,
@@ -14949,7 +15080,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	makeitrain: {
 		num: 874,
-		accuracy: 100,
+		accuracy: 95,
 		basePower: 120,
 		category: "Special",
 		name: "Make It Rain",
@@ -14958,7 +15089,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, mirror: 1 },
 		self: {
 			boosts: {
-				spa: -1,
+				spa: -2,
 			},
 		},
 		secondary: null,
@@ -15005,7 +15136,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		category: "Status",
 
 		name: "Mat Block",
-		pp: 10,
+		pp: 5,
 		priority: 0,
 		flags: { snatch: 1, nonsky: 1, noassist: 1, failcopycat: 1 },
 		stallingMove: true,
@@ -15737,7 +15868,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	metalsound: {
 		num: 319,
-		accuracy: 85,
+		accuracy: 100,
 		basePower: 0,
 		category: "Status",
 		name: "Metal Sound",
@@ -15756,7 +15887,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	meteorassault: {
 		num: 794,
 		accuracy: 100,
-		basePower: 150,
+		basePower: 170,
 		category: "Physical",
 		name: "Meteor Assault",
 		pp: 5,
@@ -16255,7 +16386,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
-			chance: 30,
+			chance: 10,
 			boosts: {
 				spa: -1,
 			},
@@ -16404,7 +16535,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	mountaingale: {
 		num: 836,
 		accuracy: 85,
-		basePower: 110,
+		basePower: 120,
 		category: "Physical",
 		name: "Mountain Gale",
 		pp: 10,
@@ -16726,7 +16857,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	nightdaze: {
 		num: 539,
 		accuracy: 95,
-		basePower: 85,
+		basePower: 90,
 		category: "Special",
 		name: "Night Daze",
 		pp: 10,
@@ -16915,7 +17046,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		category: "Status",
 
 		name: "Obstruct",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: { failinstruct: 1 },
 		stallingMove: true,
@@ -18055,7 +18186,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Protect",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: { noassist: 1, failcopycat: 1 },
 		stallingMove: true,
@@ -18347,7 +18478,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	psyshieldbash: {
 		num: 828,
 		accuracy: 90,
-		basePower: 70,
+		basePower: 90,
 		category: "Physical",
 		name: "Psyshield Bash",
 		pp: 10,
@@ -18608,7 +18739,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Quick Guard",
-		pp: 15,
+		pp: 5,
 		priority: 3,
 		flags: { snatch: 1 },
 		sideCondition: 'quickguard',
@@ -18771,17 +18902,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 			pokemon.side.removeSideCondition('auroraveil');
 		},
 		onModifyType(move, pokemon) {
-			switch (pokemon.species.name) {
-			case 'Tauros-Paldea-Combat':
-				move.type = 'Fighting';
-				break;
-			case 'Tauros-Paldea-Blaze':
-				move.type = 'Fire';
-				break;
-			case 'Tauros-Paldea-Aqua':
-				move.type = 'Water';
-				break;
-			}
+			move.type = pokemon.types[0];
 		},
 		secondary: null,
 		target: "normal",
@@ -19396,7 +19517,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	rockslide: {
 		num: 157,
-		accuracy: 90,
+		accuracy: 95,
 		basePower: 75,
 		category: "Physical",
 		name: "Rock Slide",
@@ -19404,7 +19525,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		priority: 0,
 		flags: { protect: 1, mirror: 1, metronome: 1 },
 		secondary: {
-			chance: 30,
+			chance: 20,
 			volatileStatus: 'flinch',
 		},
 		target: "allAdjacentFoes",
@@ -20026,7 +20147,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	screech: {
 		num: 103,
-		accuracy: 85,
+		accuracy: 100,
 		basePower: 0,
 		category: "Status",
 		name: "Screech",
@@ -20529,7 +20650,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Shift Gear",
-		pp: 10,
+		pp: 5,
 		priority: 0,
 		flags: { snatch: 1, metronome: 1 },
 		boosts: {
@@ -20607,7 +20728,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Silk Trap",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: {},
 		stallingMove: true,
@@ -21079,7 +21200,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	slash: {
 		num: 163,
 		accuracy: 100,
-		basePower: 70,
+		basePower: 80,
 		category: "Physical",
 		name: "Slash",
 		pp: 20,
@@ -21389,7 +21510,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	snipeshot: {
 		num: 745,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 85,
 		category: "Special",
 		name: "Snipe Shot",
 		pp: 15,
@@ -21795,7 +21916,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Spiky Shield",
-		pp: 10,
+		pp: 5,
 		priority: 4,
 		flags: { noassist: 1, failcopycat: 1 },
 		stallingMove: true,
@@ -21886,7 +22007,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	spiritshackle: {
 		num: 662,
 		accuracy: 100,
-		basePower: 80,
+		basePower: 90,
 		category: "Physical",
 		name: "Spirit Shackle",
 		pp: 10,
@@ -21915,6 +22036,9 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		pp: 10,
 		priority: 0,
 		flags: { protect: 1, metronome: 1 },
+		onModifyMove(move, pokemon) {
+			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)) move.category = 'Physical';
+		},
 		onTry(source) {
 			return !!source.volatiles['stockpile'];
 		},
@@ -22193,7 +22317,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	},
 	steelwing: {
 		num: 211,
-		accuracy: 90,
+		accuracy: 100,
 		basePower: 70,
 		category: "Physical",
 		name: "Steel Wing",
@@ -24107,7 +24231,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		flags: { protect: 1, reflectable: 1, mirror: 1, metronome: 1 },
 		status: 'psn',
 		boosts: {
-			spe: -1,
+			spe: -2,
 		},
 		secondary: null,
 		target: "normal",
@@ -24348,7 +24472,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 	tripledive: {
 		num: 865,
 		accuracy: 95,
-		basePower: 30,
+		basePower: 35,
 		category: "Physical",
 		name: "Triple Dive",
 		pp: 10,
@@ -25161,7 +25285,7 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		basePower: 0,
 		category: "Status",
 		name: "Wide Guard",
-		pp: 10,
+		pp: 5,
 		priority: 3,
 		flags: { snatch: 1 },
 		sideCondition: 'wideguard',

@@ -823,6 +823,27 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		desc: "If this move is successful, the user must recharge on the following turn and cannot select a move.",
 		shortDesc: "User cannot move next turn.",
 	},
+	// Version 5.0
+	urgenttuning: {
+		name: 'Urgent Tune',
+		desc: "Switch out to perform a Synchro Summon. If the switched in card is a Synchro monster, its speed is raised.",
+		shortDesc: "Switch out to perform a Synchro Summon. Synchro monster gets +1.5 Spe.",
+	},
+	tuning: {
+		name: 'Tuning',
+		desc: "A Synchron in need of tuning. Its Speed & Accuracy is raised. Any sound move next turn is powered up by 50%.",
+		shortDesc: "Raises Speed & Accuracy. Next sound move is 1.5x.",
+	},
+	lightningvortex: {
+		name: "Lightning Vortex",
+		desc: "Summon a powerful vortex and strike the foe's entire field. May paralyze (20%). User takes 1/4 of recoil damage. The secondary effect has a 20% chance to activate.",
+		shortDesc: "20% chance to paralyze all adjacent foes. User takes 1/4 recoil.",
+	},
+	ringofdefense: {
+		name: 'Ring of Defense',
+		desc: 'Ring of Defense prevents all indirect damage to monsters on your side of the field for the next 5 turns.',
+		shortDesc: 'Prevents all indirect damage to your side of the field for 5 turns.',
+	},
 	// End of custom moves
 	"10000000voltthunderbolt": {
 		name: "10,000,000 Volt Thunderbolt",

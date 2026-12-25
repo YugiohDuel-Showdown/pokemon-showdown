@@ -10,7 +10,7 @@ interface SpeciesAbility {
 }
 
 type SpeciesTag = "Mythical" | "Restricted Legendary" | "Sub-Legendary" |
-	"Ultra Beast" | "Paradox" | "Frog" | 'Harpie' | 'Magician' | 'Buster';
+	"Ultra Beast" | "Paradox" | "Frog" | 'Harpie' | 'Magician' | 'Buster' | 'Synchro';
 
 export interface SpeciesData extends Partial<Species> {
 	name: string;
