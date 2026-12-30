@@ -3795,6 +3795,104 @@ export const Moves: import('../sim/dex-moves').MoveDataTable = {
 		target: "self",
 		type: "Grass",
 	},
+	totalpowerforce: {
+		num: -5006,
+		accuracy: 100,
+		basePower: 90,
+		category: "Physical",
+		name: "Total Powerforce",
+		pp: 10,
+		priority: 0,
+		flags: { contact: 1 },
+		ignoreDefensive: true,
+		secondary: {
+			chance: 100,
+			boosts: {
+				def: -1,
+			},
+		},
+		target: "normal",
+		type: "Fire",
+	},
+	damagedrain: {
+		num: -5007,
+		accuracy: 100,
+		basePower: 50,
+		basePowerCallback(pokemon, target, move) {
+			const damagedByTarget = pokemon.attackedBy.some(
+				p => p.source === target && p.damage > 0 && p.thisTurn
+			);
+			if (damagedByTarget) {
+				this.debug(`BP doubled for getting hit by ${target}`);
+				return move.basePower * 2;
+			}
+			return move.basePower;
+		},
+		category: "Special",
+		name: "Damage Drain",
+		pp: 10,
+		priority: 0,
+		flags: { protect: 1, mirror: 1 },
+		secondary: null,
+		drain: [1, 2],
+		self: {
+			boosts: {
+				spa: -1,
+			},
+		},
+		target: "normal",
+		type: "Dark",
+	},
+	grassyexplosion: {
+		num: -5008,
+		accuracy: 100,
+		basePower: 150,
+		category: "Special",
+		name: "Grassy Explosion",
+		pp: 1,
+		priority: 0,
+		flags: { protect: 1, mirror: 1 },
+		selfdestruct: "always",
+		onBasePower(basePower, source) {
+			if (this.field.isTerrain('grassyterrain') && source.isGrounded()) {
+				this.debug(`grassy terrain boost`);
+				return this.chainModify(1.5);
+			}
+		},
+		onModifyPriority(priority, source) {
+			if (this.field.isTerrain('grassterrain') && source.isGrounded()) {
+				this.debug(`grassy terrain priority boost`);
+				return priority + 1;
+			}
+			return priority;
+		},
+		onModifyMove(move, pokemon) {
+			if (pokemon.getStat('atk', false, true) > pokemon.getStat('spa', false, true)) move.category = 'Physical';
+		},
+		secondary: null,
+		target: "allAdjacent",
+		type: "Grass",
+	},
+	plainback: {
+		num: -5009,
+		accuracy: true,
+		basePower: 0,
+		category: "Status",
+		name: "Plain Back",
+		pp: 5,
+		priority: 0,
+		flags: { snatch: 1 },
+		onHit(target, source) {
+			if (!(this.field.clearWeather() || this.field.clearTerrain())) {
+				this.add('-fail', target, 'move: Plain Back');
+				return this.NOT_FAIL;
+			}
+			this.heal(this.modify(target.maxhp, 0.75), target);
+		},
+		secondary: null,
+		target: "self",
+		type: "Normal",
+	},
 	// End of custom moves
 	"10000000voltthunderbolt": {
 		num: 719,

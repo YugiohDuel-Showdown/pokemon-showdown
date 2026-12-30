@@ -849,6 +849,26 @@ export const MovesText: { [id: IDEntry]: MoveText } = {
 		desc: "Raise Atk by 1 stage & add a counter. If contact is made with foe, remove 1 counter then lower the foe's Atk & Def.",
 		shortDesc: "Raise Atk by 1. Contact: lose 1 counter, lower foe's Atk & Def.",
 	},
+	totalpowerforce: {
+		name: "Total Powerforce",
+		desc: "Hit the foe with an Absolute Powerforce. Foe's defensive buffs are ignored. This attack also lowers the foe's Defense. The secondary effect has a 100% chance to activate.",
+		shortDesc: "Ignores foe's defensive buffs. Lowers foe's Def. 100% chance to activate secondary effect.",
+	},
+	damagedrain: {
+		name: "Damage Drain",
+		desc: "Power raised by 50 each time user is hit. Half the damage is restored as HP. After attacking Sp.Atk is lowered.",
+		shortDesc: "Power +50 if hit. User drains 1/2 damage. Lowers Sp.Atk.",
+	},
+	grassyexplosion: {
+		name: "Grassy Explosion",
+		desc: "The user explodes, fainting in the process. Its power increases on Grassy or Forest Terrain (50%) & +1 priority. Uses either attack or Special Attack stat, whichever is higher.",
+		shortDesc: "User faints. Power +50% on Grassy/Forest Terrain. Uses higher of Atk or Sp. Atk.",
+	},
+	plainback: {
+		name: "Plain Back",
+		desc: "Restore the field to its natural state. Any weather/terrain is destroyed, then the user recovers 75% of their max HP.This moves fails if there is no active weather or terrain.",
+		shortDesc: "Restores field to natural state. User recovers 75% of max HP. Fails if no active weather or terrain.",
+	},
 	// End of custom moves
 	"10000000voltthunderbolt": {
 		name: "10,000,000 Volt Thunderbolt",
